@@ -1,0 +1,10 @@
+.git
+.idea
+.vscode
+target
+frontend
+deployment
+docs
+monitoring
+client-sdk
+*.iml

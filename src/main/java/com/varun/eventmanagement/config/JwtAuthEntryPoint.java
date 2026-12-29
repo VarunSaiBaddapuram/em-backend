@@ -1,0 +1,38 @@
+package com.varun.eventmanagement.config;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.http.MediaType;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.web.AuthenticationEntryPoint;
+import org.springframework.stereotype.Component;
+
+import java.io.IOException;
+import java.time.LocalDateTime;
+
+/**
+ * Authentication entry point for rejecting unauthorized requests with a clean JSON response.
+ */
+@Component
+public class JwtAuthEntryPoint implements AuthenticationEntryPoint {
+
+    @Override
+    public void commence(HttpServletRequest request,
+                         HttpServletResponse response,
+                         AuthenticationException authException) throws IOException {
+        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+
+        String message = authException != null && authException.getMessage() != null
+                ? authException.getMessage().replace("\"", "\\\"")
+                : "Full authentication is required to access this resource";
+
+        String jsonResponse = String.format(
+                "{\"status\":401,\"error\":\"Unauthorized\",\"message\":\"%s\",\"timestamp\":\"%s\"}",
+                message,
+                LocalDateTime.now()
+        );
+
+        response.getWriter().write(jsonResponse);
+    }
+}

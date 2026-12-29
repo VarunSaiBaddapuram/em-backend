@@ -1,0 +1,13 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: event-management-api:latest
+    restart: unless-stopped
+    env_file:
+      - ./backend.env
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+    ports:
+      - "8080:8080"
