@@ -81,7 +81,7 @@ CREATE INDEX idx_bookings_fifo_promotion ON bookings(event_id, status, booked_at
 
 -- Seed Users
 INSERT INTO users (id, name, email, password, role, created_at) VALUES
-(1, 'System Administrator', 'admin@eventmanagement.com', '$2a$10$w6HkH20iF8q7l99M6rY2ee3tX9v1v5Hq1X8i7yXl1r5Nq.oUuS/9K', 'ADMIN', NOW()),
+(1, 'Administrator', 'admin@eventmanagement.com', '$2a$10$w6HkH20iF8q7l99M6rY2ee3tX9v1v5Hq1X8i7yXl1r5Nq.oUuS/9K', 'ADMIN', NOW()),
 (2, 'Alice Johnson', 'alice@example.com', '$2a$10$w6HkH20iF8q7l99M6rY2ee3tX9v1v5Hq1X8i7yXl1r5Nq.oUuS/9K', 'USER', NOW()),
 (3, 'Bob Smith', 'bob@example.com', '$2a$10$w6HkH20iF8q7l99M6rY2ee3tX9v1v5Hq1X8i7yXl1r5Nq.oUuS/9K', 'USER', NOW())
 ON CONFLICT (email) DO NOTHING;
